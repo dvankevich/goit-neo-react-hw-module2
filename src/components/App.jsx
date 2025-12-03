@@ -1,10 +1,11 @@
 //import { useState } from 'react'
 import "./App.css";
+import Description from "./Description/Description.jsx";
 
 function App() {
   return (
     <>
-      <h1>goit-neo-react-hw-module2</h1>
+      <Description />
     </>
   );
 }
