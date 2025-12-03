@@ -7,9 +7,9 @@ const Feedback = ({ feedback }) => {
         <li>Good: {feedback.good}</li>
         <li>Neutral: {feedback.neutral}</li>
         <li>Bad: {feedback.bad}</li>
-        <li>Total Feedback: {totalFeedback}</li>
+        <li>Total: {totalFeedback}</li>
         <li>
-          Positive Feedback:{" "}
+          Positive:{" "}
           {totalFeedback
             ? ((feedback.good / totalFeedback) * 100).toFixed(2) + "%"
             : "0%"}
