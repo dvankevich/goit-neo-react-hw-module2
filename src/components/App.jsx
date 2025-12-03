@@ -1,15 +1,26 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 import Description from "./Description/Description.jsx";
 import Feedback from "./Feedback/Feedback.jsx";
 import Options from "./Options/Options.jsx";
 
 function App() {
-  const [feedback, setFeedback] = useState({
-    good: 0,
-    neutral: 0,
-    bad: 0,
+  const [feedback, setFeedback] = useState(() => {
+    const savedFeedbackValues = window.localStorage.getItem(
+      "saved-feedback-values"
+    );
+    if (savedFeedbackValues) {
+      return JSON.parse(savedFeedbackValues);
+    }
+    return { good: 0, neutral: 0, bad: 0 };
   });
+
+  useEffect(() => {
+    window.localStorage.setItem(
+      "saved-feedback-values",
+      JSON.stringify(feedback)
+    );
+  }, [feedback]);
 
   const totalFeedback = feedback.good + feedback.neutral + feedback.bad;
 
